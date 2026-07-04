@@ -14,7 +14,8 @@ describe("provify-contract", () => {
   const donor1 = anchor.web3.Keypair.generate();
   const donor2 = anchor.web3.Keypair.generate();
 
-  const campaignTitle = "Save the Forest " + Math.random().toString().slice(2, 8);
+  const campaignTitle =
+    "Save the Forest " + Math.random().toString().slice(2, 8);
 
   // PDAs
   let campaignPda: anchor.web3.PublicKey;
@@ -83,7 +84,11 @@ describe("provify-contract", () => {
     )[0];
 
     await program.methods
-      .createMilestone(0, "Buy Seeds", new anchor.BN(0.4 * anchor.web3.LAMPORTS_PER_SOL))
+      .createMilestone(
+        0,
+        "Buy Seeds",
+        new anchor.BN(0.4 * anchor.web3.LAMPORTS_PER_SOL)
+      )
       .accounts({
         creator: creator.publicKey,
         campaign: campaignPda,
@@ -92,7 +97,11 @@ describe("provify-contract", () => {
       .rpc();
 
     await program.methods
-      .createMilestone(1, "Plant Seeds", new anchor.BN(0.6 * anchor.web3.LAMPORTS_PER_SOL))
+      .createMilestone(
+        1,
+        "Plant Seeds",
+        new anchor.BN(0.6 * anchor.web3.LAMPORTS_PER_SOL)
+      )
       .accounts({
         creator: creator.publicKey,
         campaign: campaignPda,
