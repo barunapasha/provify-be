@@ -4,7 +4,6 @@ import { ProvifyContract } from "../target/types/provify_contract";
 import { expect } from "chai";
 
 describe("provify-contract", () => {
-  // Configure the client to use the local cluster.
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
 
