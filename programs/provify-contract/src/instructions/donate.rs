@@ -41,6 +41,21 @@ pub fn handle_donate(ctx: Context<Donate>, amount: u64) -> Result<()> {
         ErrorCode::DeadlinePassed
     );
 
+    // reject donations once the funding target is reached
+    require!(
+        campaign.current_amount < campaign.target_amount,
+        ErrorCode::TargetReached
+    );
+
+    // reject a donation that would overshoot the target
+    require!(
+        campaign
+            .current_amount
+            .checked_add(amount)
+            .unwrap() <= campaign.target_amount,
+        ErrorCode::TargetReached
+    );
+
     system_program::transfer(
         CpiContext::new(
             ctx.accounts.system_program.key(),

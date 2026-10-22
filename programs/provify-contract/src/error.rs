@@ -23,6 +23,9 @@ pub enum ErrorCode {
     #[msg("Milestone index is out of bounds")]
     InvalidMilestoneIndex,
 
+    #[msg("Campaign funding target has been reached")]
+    TargetReached,
+
     #[msg("Title exceeds maximum length of 100 characters")]
     TitleTooLong,
 
