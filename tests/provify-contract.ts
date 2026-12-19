@@ -117,6 +117,42 @@ describe("provify-contract", () => {
     expect(m1.index).to.equal(1);
   });
 
+  it("Rejects a zero donation", async () => {
+    const campaignAccount = await program.account.campaign.fetch(campaignPda);
+    const zeroDonationPda = anchor.web3.PublicKey.findProgramAddressSync(
+      [
+        Buffer.from("donation"),
+        campaignPda.toBuffer(),
+        donor1.publicKey.toBuffer(),
+        campaignAccount.donationCount.toArrayLike(Buffer, "le", 8),
+      ],
+      program.programId
+    )[0];
+
+    try {
+      await program.methods
+        .donate(new anchor.BN(0))
+        .accounts({
+          donor: donor1.publicKey,
+          campaign: campaignPda,
+          donation: zeroDonationPda,
+        })
+        .signers([donor1])
+        .rpc();
+      expect.fail("Should have rejected a zero donation");
+    } catch (error: any) {
+      expect(error.logs.toString()).to.include("InvalidAmount");
+    }
+
+    const after = await program.account.campaign.fetch(campaignPda);
+    expect(after.donationCount.toString()).to.equal(
+      campaignAccount.donationCount.toString()
+    );
+    expect(after.currentAmount.toString()).to.equal(
+      campaignAccount.currentAmount.toString()
+    );
+  });
+
   it("Allows concurrent/multiple donations (Bug 1 Fix verification)", async () => {
     // Donation 1 by donor1
     const donation1Amount = new anchor.BN(0.5 * anchor.web3.LAMPORTS_PER_SOL);
