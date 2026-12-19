@@ -117,7 +117,7 @@ describe("provify-contract", () => {
     expect(m1.index).to.equal(1);
   });
 
-  it("Rejects a zero donation", async () => {
+  it("Rejects a donation below 0.001 SOL", async () => {
     const campaignAccount = await program.account.campaign.fetch(campaignPda);
     const zeroDonationPda = anchor.web3.PublicKey.findProgramAddressSync(
       [
@@ -131,7 +131,7 @@ describe("provify-contract", () => {
 
     try {
       await program.methods
-        .donate(new anchor.BN(0))
+        .donate(new anchor.BN(999_999))
         .accounts({
           donor: donor1.publicKey,
           campaign: campaignPda,
@@ -139,7 +139,7 @@ describe("provify-contract", () => {
         })
         .signers([donor1])
         .rpc();
-      expect.fail("Should have rejected a zero donation");
+      expect.fail("Should have rejected a donation below the minimum");
     } catch (error: any) {
       expect(error.logs.toString()).to.include("InvalidAmount");
     }

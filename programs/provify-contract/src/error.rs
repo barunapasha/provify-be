@@ -44,6 +44,6 @@ pub enum ErrorCode {
     #[msg("Campaign has active donations and cannot be closed")]
     HasActiveDonations,
 
-    #[msg("Donation amount must be greater than zero")]
+    #[msg("Donation amount is below the minimum of 0.001 SOL")]
     InvalidAmount,
 }
