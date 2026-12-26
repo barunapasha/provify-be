@@ -61,6 +61,7 @@ describe("provify-contract", () => {
       )
       .accounts({
         creator: creator.publicKey,
+        campaign: campaignPda,
       })
       .rpc();
 
@@ -359,7 +360,7 @@ describe("provify-contract", () => {
           new anchor.BN(deadline),
           1
         )
-        .accounts({ creator: creator.publicKey })
+        .accounts({ creator: creator.publicKey, campaign } as any)
         .rpc();
       // The milestone is smaller than the target, so escrow alone could pay it.
       await program.methods

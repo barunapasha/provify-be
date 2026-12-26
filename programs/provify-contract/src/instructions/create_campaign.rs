@@ -13,12 +13,25 @@ pub struct CreateCampaign<'info> {
         init,
         payer = creator,
         space = 8 + Campaign::INIT_SPACE,
-        seeds = [CAMPAIGN_SEED, creator.key().as_ref(), title.as_bytes()],
+        seeds = [
+            CAMPAIGN_SEED,
+            creator.key().as_ref(),
+            title_seed(&title, 0),
+            title_seed(&title, 1),
+            title_seed(&title, 2),
+            title_seed(&title, 3),
+        ],
         bump,
     )]
     pub campaign: Account<'info, Campaign>,
 
     pub system_program: Program<'info, System>,
+}
+
+// A PDA seed holds at most 32 bytes, so the title is split into 32-byte parts.
+// Empty parts do not change the address: titles up to 32 bytes keep their old PDA.
+fn title_seed(title: &str, part: usize) -> &[u8] {
+    title.as_bytes().chunks(32).nth(part).unwrap_or(&[])
 }
 
 pub fn handle_create_campaign(
