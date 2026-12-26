@@ -55,4 +55,7 @@ pub enum ErrorCode {
 
     #[msg("Only the donor of this donation can request the refund")]
     NotDonor,
+
+    #[msg("Proof reference exceeds maximum length of 200 characters")]
+    ProofTooLong,
 }

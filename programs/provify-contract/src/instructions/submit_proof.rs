@@ -21,6 +21,8 @@ pub struct SubmitProof<'info> {
 }
 
 pub fn handle_submit_proof(ctx: Context<SubmitProof>, proof_uri: String) -> Result<()> {
+    require!(proof_uri.len() <= 200, ErrorCode::ProofTooLong);
+
     let milestone = &mut ctx.accounts.milestone;
     milestone.proof_uri = proof_uri;
     milestone.status = MilestoneStatus::ProofSubmitted;
