@@ -33,6 +33,8 @@ pub struct Donate<'info> {
 }
 
 pub fn handle_donate(ctx: Context<Donate>, amount: u64) -> Result<()> {
+    require!(amount >= MIN_DONATION_LAMPORTS, ErrorCode::InvalidAmount);
+
     let clock = Clock::get()?;
     let campaign = &ctx.accounts.campaign;
 

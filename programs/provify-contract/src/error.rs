@@ -43,4 +43,16 @@ pub enum ErrorCode {
 
     #[msg("Campaign has active donations and cannot be closed")]
     HasActiveDonations,
+
+    #[msg("Donation amount is below the minimum of 0.001 SOL")]
+    InvalidAmount,
+
+    #[msg("Campaign funding target has not been reached")]
+    TargetNotReached,
+
+    #[msg("Campaign deadline has not passed yet")]
+    DeadlineNotReached,
+
+    #[msg("Only the donor of this donation can request the refund")]
+    NotDonor,
 }
