@@ -35,6 +35,12 @@ pub fn handle_request_disbursement(ctx: Context<RequestDisbursement>) -> Result<
         ErrorCode::MilestoneAlreadyReleased
     );
 
+    // below the target the money belongs to the donors (see refund)
+    require!(
+        campaign.current_amount >= campaign.target_amount,
+        ErrorCode::TargetNotReached
+    );
+
     let campaign_lamports = campaign.to_account_info().lamports();
     let rent = Rent::get()?;
     let min_rent = rent.minimum_balance(campaign.to_account_info().data_len());

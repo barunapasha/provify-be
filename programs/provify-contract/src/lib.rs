@@ -58,6 +58,10 @@ pub mod provify_contract {
         instructions::request_disbursement::handle_request_disbursement(ctx)
     }
 
+    pub fn refund(ctx: Context<Refund>) -> Result<()> {
+        instructions::refund::handle_refund(ctx)
+    }
+
     pub fn close_campaign(ctx: Context<CloseCampaign>) -> Result<()> {
         instructions::close_campaign::handle_close_campaign(ctx)
     }
